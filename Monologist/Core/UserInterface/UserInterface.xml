@@ -1,0 +1,214 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.blizzard.com/wow/ui/">
+
+    <!--Template for the speech selection button in the left side scroll-->
+    <Button name = "SpeechSelectorTemplate" virtual="true">
+        <Size><AbsDimension x="150" y="16" /></Size>
+        <NormalFont style="GameFontHighlightLeft"/>
+    </Button>
+
+    <!--Template for spot highlight of an action-->
+    <Frame name="ActionDragSpotHighlightTemplate" movable="false" enableMouse="true" toplevel="true" hidden="true" virtual="true">
+        <Size><AbsDimension x="450" y="5"/></Size>
+        <Anchors>
+            <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                <Offset>
+                    <AbsDimension x="50" y="0"/>
+                </Offset>
+            </Anchor>
+        </Anchors>    
+        <Layers>
+            <Layer level="BACKGROUND">
+                <Texture name="$parent_Highlight" setAllPoints="true">
+                    <Color r="0.3" g="0.3" b="0.3" a="1"/>
+                </Texture>
+            </Layer>
+        </Layers>
+    </Frame>
+    
+    <!--Editing window main frame-->
+    <Frame name="MonologistFrame" parent="UIParent" movable="true" enableMouse="true" toplevel="true" hidden="true">
+        <Size><AbsDimension x="850" y="690"/></Size>
+        <Anchors><Anchor point="CENTER"/></Anchors>
+        <Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background"
+                edgeFile="Interface\DialogFrame\UI-DialogBox-Border"
+                tile="true" tileSize="32" edgeSize="32">
+            <BackgroundInsets left="11" right="12" top="12" bottom="11"/>
+        </Backdrop>
+        <Frames>
+            <!--Close Button XML-->
+            <Button name="MF_CloseButton" inherits="UIPanelCloseButton">
+                <Anchors>
+                    <Anchor point="TOPRIGHT" relativeTo="MonologistFrame" relativePoint="TOPRIGHT">
+                        <Offset>
+                            <AbsDimension x="-10" y="-10"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <Scripts>
+                    <OnClick>
+                        MonologistFrame:Hide();
+                    </OnClick>
+                    <OnShow>
+                        self:SetFrameLevel( (this:GetParent()):GetFrameLevel() + 1 );
+                    </OnShow>
+                </Scripts>
+            </Button>
+            <!--Add new speech button-->
+            <Button name = "MF_NewSpeechButton" text = "New Speech" inherits="UIPanelButtonTemplate2">
+                <Size><AbsDimension x="150" y="28" /></Size>
+                    <Anchors>
+                    <Anchor point="TOPLEFT" relativeTo="MonologistFrame" relativePoint="TOPLEFT">
+                        <Offset>
+                            <AbsDimension x="20" y="-20"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <NormalFont style="GameFontHighlightLeft"/>
+            </Button>
+            <!--Left speech selector scroll area-->
+            <ScrollFrame name="MF_SpeechScroll" inherits="FauxScrollFrameTemplate" hidden="true">
+                <Anchors>
+                    <Anchor point="TOPLEFT">
+                        <Offset>
+                            <AbsDimension x="20" y="-60"/>
+                        </Offset>
+                    </Anchor>
+                    <Anchor point="BOTTOMRIGHT">
+                        <Offset>
+                            <AbsDimension x="-550" y="20"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+            </ScrollFrame>
+            <!--Speech selector button parent frame-->
+            <Frame name="MF_SpeechScrollButtons" movable="false" enableMouse="true" toplevel="true" hidden="true">
+                <Size><AbsDimension x="300" y="640"/></Size>
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                        <Offset>
+                            <AbsDimension x="0" y="-50"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+            </Frame>
+            <!--Speech Editing area-->
+            <Frame name = "MonologistFrame_EditingArea" movable = "false" enableMouse = "true" hidden = "true">
+                <Size><AbsDimension x="525" y="690"/></Size>
+                <Anchors><Anchor point="RIGHT"/></Anchors>
+                <Frames>
+                    <!--Delete current speech button-->
+                    <Button name = "MFEA_RemoveButton" text = "Delete Speech" inherits="UIPanelButtonTemplate2">
+                        <Size><AbsDimension x="150" y="28" /></Size>
+                        <Anchors>
+                            <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT">
+                                <Offset>
+                                    <AbsDimension x="-20" y="-60"/>
+                                </Offset>
+                            </Anchor>
+                        </Anchors>
+                        <NormalFont style="GameFontHighlightLeft"/>
+                    </Button>
+                    <!--Action Dropdown selector-->
+                    <Frame name="MFEA_ActionTypeSelector" inherits="UIDropDownMenuTemplate">
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                                <Offset>
+                                    <AbsDimension x="20" y="-60"/>
+                                </Offset>
+                            </Anchor>
+                        </Anchors>
+                    </Frame>
+                    <!--New action button-->
+                    <Button name = "MFEA_AddNewAction" text = "Add" inherits="UIPanelButtonTemplate2">
+                        <Size><AbsDimension x="80" y="28" /></Size>
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                                <Offset>
+                                    <AbsDimension x="170" y="-60"/>
+                                </Offset>
+                            </Anchor>
+                        </Anchors>
+                        <NormalFont style="GameFontHighlightLeft"/>
+                    </Button>
+                    <!--ScrollArea for action editing-->
+                    <ScrollFrame name="MFEA_ActionEditScroll" inherits="UIPanelScrollFrameTemplate" enableMouse="true">
+                        <Size x="450" y="570"/>
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                                <Offset>
+                                    <AbsDimension x="30" y="-100"/>
+                                </Offset>
+                            </Anchor>
+                        </Anchors>
+                        <ScrollChild>
+                            <!--Viewport for the speech actions-->
+                            <Frame name="MFEA_ActionEditScrollViewPort">
+                                <Size x="280" y="800"/>
+                            </Frame>
+                        </ScrollChild>
+                    </ScrollFrame>
+                </Frames>
+                <Layers>
+                    <!--Speech editing area title label-->
+                    <Layer level="OVERLAY">
+                        <FontString name="MFEA_Edit_Area_Title" inherits="GameFontNormalLarge" text="">
+                            <Anchors>
+                                <Anchor point="TOP" relativePoint="TOP" x="0" y="-30"/>
+                            </Anchors>
+                        </FontString>
+                    </Layer>
+                </Layers>
+            </Frame>
+        </Frames>
+        <Layers>
+            <!--Edit box Title-->
+            <Layer level="ARTWORK">
+                <Texture name="$parent_Header" file="Interface\DialogFrame\UI-DialogBox-Header">
+                    <Size>
+                        <AbsDimension x="425" y="64"/>
+                    </Size>
+                    <Anchors>
+                        <Anchor point="TOP">
+                            <Offset>
+                                <AbsDimension x="0" y="12"/>
+                            </Offset>
+                        </Anchor>
+                    </Anchors>
+                </Texture>
+                <!--Addon title label-->
+                <FontString name = "$parent_Addon_Title" inherits="GameFontNormal" text="">
+                    <Anchors>
+                        <Anchor point="TOP">
+                            <Offset>
+                                <AbsDimension x="0" y="-1"/>
+                            </Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+        <!-- Draging the frame -->
+        <Scripts>
+            <OnLoad>
+                self:RegisterForDrag("LeftButton");
+            </OnLoad>
+            <OnDragStart>
+                self:StartMoving();
+            </OnDragStart>
+            <OnDragStop>
+                self:StopMovingOrSizing();
+            </OnDragStop>
+        </Scripts>
+    </Frame>
+
+    <!--Load the UI scripts-->
+    <Script file = "ActionDragging.lua"/>
+    <Script file = "ActionListing.lua"/>
+    <Script file = "ManageActions.lua"/>
+    <Script file = "SpeechListing.lua"/>
+    <Script file = "ManageSpeeches.lua"/>
+    <Script file = "UserInterface.lua"/>
+
+</Ui>

@@ -1,0 +1,15 @@
+## Interface: 30300
+## Title: Monologist
+## Notes: Provides chat automation features
+## Author: Npgtb
+## Version: 1.0.0
+## SavedVariables: monologist_speech_registry_storage
+
+#Load Core Files
+Monologist.lua
+Util\Util.xml
+Core\Core.xml
+Locales\Locales.xml
+
+#Load Individual Action Files
+ActionTypes\ActionTypes.xml

@@ -1,0 +1,61 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.blizzard.com/wow/ui/">
+
+    <Script file="Localization.en.lua"/>
+    <Script file="Goto.lua"/>
+
+    <!--Template for editing Goto action-->
+    <Frame name="GotoActionEditFrameTemplate" movable="true" enableMouse="true" toplevel="true" hidden="true" virtual="true">
+        <Size><AbsDimension x="450" y="120"/></Size>
+        <Anchors>
+            <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                <Offset>
+                    <AbsDimension x="50" y="0"/>
+                </Offset>
+            </Anchor>
+        </Anchors>
+        <Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background"
+                edgeFile="Interface\DialogFrame\UI-DialogBox-Border"
+                tile="true" tileSize="32" edgeSize="32">
+            <BackgroundInsets left="11" right="12" top="12" bottom="11"/>
+        </Backdrop>
+        <Frames>
+            <!--Goto target input field-->
+            <EditBox name="$parent_GAEFT_Target_Input" inherits="InputBoxTemplate" autoFocus="false" multiLine="false" countInvisibleLetters="true" cursorEnabled="true">
+                <Size>
+                    <AbsDimension x="150" y="30"/>
+                </Size>
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                        <Offset>
+                            <AbsDimension x="230" y="-60"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <FontString inherits="GameFontHighlight"/>
+                <ColorizedText/>
+            </EditBox>
+        </Frames>
+        <Layers>
+            <Layer level="OVERLAY">
+                <!--Action title text-->
+                <FontString name="$parent_GAEFT_Title" inherits="GameFontNormalLarge" text="">
+                    <Anchors>
+                        <Anchor point="TOP" relativePoint="TOP" x="0" y="-30"/>
+                    </Anchors>
+                </FontString>
+                <!--Target input label-->
+                <FontString name="$parent_GAEFT_Enter_Goto_Target_Label" inherits="GameFontNormal" text="">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                            <Offset>
+                                <AbsDimension x="40" y="-65"/>
+                            </Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
+</Ui>

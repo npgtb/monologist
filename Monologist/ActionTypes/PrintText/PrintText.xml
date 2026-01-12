@@ -1,0 +1,112 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.blizzard.com/wow/ui/">
+
+    <Script file="Localization.en.lua"/>
+    <Script file="PrintText.lua"/>
+
+    <!--Template for editing PrintText action-->
+    <Frame name="PrintTextActionEditFrameTemplate" movable="true" enableMouse="true" toplevel="true" hidden="true" virtual="true">
+        <Size><AbsDimension x="450" y="260"/></Size>
+        <Anchors>
+            <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                <Offset>
+                    <AbsDimension x="50" y="0"/>
+                </Offset>
+            </Anchor>
+        </Anchors>
+        <Backdrop bgFile="Interface\DialogFrame\UI-DialogBox-Background"
+                edgeFile="Interface\DialogFrame\UI-DialogBox-Border"
+                tile="true" tileSize="32" edgeSize="32">
+            <BackgroundInsets left="11" right="12" top="12" bottom="11"/>
+        </Backdrop>
+        <Frames>
+            <!--Channel Dropdown selector-->
+            <Frame name="$parent_PTAEFT_ChannelSelector" inherits="UIDropDownMenuTemplate" >
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                        <Offset>
+                            <AbsDimension x="20" y="-80"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+            </Frame>
+            <!--Custom target input field-->
+            <EditBox name="$parent_PTAEFT_Target_Input" inherits="InputBoxTemplate" autoFocus="false" multiLine="false" countInvisibleLetters="true" cursorEnabled="true">
+                <Size>
+                    <AbsDimension x="150" y="30"/>
+                </Size>
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                        <Offset>
+                            <AbsDimension x="230" y="-80"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <FontString inherits="GameFontHighlight"/>
+                <ColorizedText/>
+            </EditBox>
+            <!--Message contents edit box-->
+            <EditBox name="$parent_PTAEFT_Edit_Box" autoFocus="false" multiLine="true" countInvisibleLetters="true" cursorEnabled="true">
+                <Backdrop 
+                    bgFile="Interface\ChatFrame\ChatFrameBackground"
+                    edgeFile="Interface\Glues\Common\TextPanel-Border"
+                    tile="true" tileSize="16" edgeSize="8">
+                    <BackgroundInsets left="4" right="4" top="4" bottom="4"/>
+                </Backdrop>
+                <Size>
+                    <AbsDimension x="350" y="100"/>
+                </Size>
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativePoint="TOPLEFT" relativeTo="$parent_PTAEFT_ChannelSelector">
+                        <Offset>
+                            <AbsDimension x="20" y="-60"/>
+                        </Offset>
+                    </Anchor>
+                </Anchors>
+                <FontString inherits="GameFontHighlight"/>
+                <ColorizedText/>
+            </EditBox>
+        </Frames>
+        <Layers>
+            <Layer level="OVERLAY">
+                <!--Action title text-->
+                <FontString name="$parent_PTAEFT_Title" inherits="GameFontNormalLarge" text="">
+                    <Anchors>
+                        <Anchor point="TOP" relativePoint="TOP" x="0" y="-30"/>
+                    </Anchors>
+                </FontString>
+                <!--Channel dropdown label-->
+                <FontString name="$parent_PTAEFT_Select_Channel" inherits="GameFontNormal" text="">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                            <Offset>
+                                <AbsDimension x="40" y="-60"/>
+                            </Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+                <!--Custom target input label-->
+                <FontString name="$parent_PTAEFT_Enter_Target_Label" inherits="GameFontNormal" text="">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                            <Offset>
+                                <AbsDimension x="230" y="-60"/>
+                            </Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+                <!--Enter message label-->
+                <FontString name="$parent_PTAEFT_Enter_Message_Label" inherits="GameFontNormal" text="">
+                    <Anchors>
+                        <Anchor point="TOPLEFT" relativePoint="TOPLEFT">
+                            <Offset>
+                                <AbsDimension x="40" y="-120"/>
+                            </Offset>
+                        </Anchor>
+                    </Anchors>
+                </FontString>
+            </Layer>
+        </Layers>
+    </Frame>
+</Ui>
